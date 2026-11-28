@@ -284,6 +284,10 @@ export function configureMermaid(theme: Theme): void {
     startOnLoad: false,
     securityLevel: 'strict',
     theme: 'base',
+    // Native SVG <text> instead of <foreignObject> labels: Mermaid 11 ignores the
+    // flowchart-scoped flag here, and HTML labels make exported files unreadable
+    // in Illustrator, Inkscape and most SVG importers.
+    htmlLabels: false,
     fontFamily: FONT_FAMILY,
     themeVariables: themeVariables(theme),
     flowchart: {
